@@ -1,0 +1,52 @@
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.csproj.AssemblyReference.cache
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.csproj.CoreCompileInputs.cache
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\SmartCampusSystem_PR281_Group_S_PM_C.exe.config
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\SmartCampusSystem_PR281_Group_S_PM_C.exe
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\SmartCampusSystem_PR281_Group_S_PM_C.pdb
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Buffers.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.IO.Pipelines.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Memory.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Json.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Buffers.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.IO.Pipelines.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Memory.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Json.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCam.2B66BA9E.Up2Date
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.exe
+C:\Users\benad\OneDrive - belgiumcampus.ac.za\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.pdb
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\SmartCampusSystem_PR281_Group_S_PM_C.exe.config
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\SmartCampusSystem_PR281_Group_S_PM_C.exe
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\SmartCampusSystem_PR281_Group_S_PM_C.pdb
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Buffers.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.IO.Pipelines.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Memory.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Numerics.Vectors.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Encodings.Web.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Json.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\Microsoft.Bcl.AsyncInterfaces.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Buffers.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.IO.Pipelines.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Memory.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Numerics.Vectors.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Encodings.Web.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Text.Json.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.csproj.AssemblyReference.cache
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.csproj.CoreCompileInputs.cache
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCam.2B66BA9E.Up2Date
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.exe
+C:\Users\benad\OneDrive\Desktop\SmartCampusSystem_PR281_Group_S_PM_C\SmartCampusSystem_PR281_Group_S_PM_C\obj\Debug\SmartCampusSystem_PR281_Group_S_PM_C.pdb
