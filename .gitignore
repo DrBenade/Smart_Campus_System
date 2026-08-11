@@ -1,80 +1,21 @@
-# Build outputs (keeps repo clean of compiled code)
-[Bb]in/
-[Oo]bj/
-[Log]/
-
-# Visual Studio cache, history, and user-specific settings
+# Visual Studio / User-specific files
 .vs/
-*.suo
 *.user
+*.suo
 *.userosscache
 *.sln.docstates
-*.suo
-*.ncb
-*.opensln
-*.cdf
-*.cache
-*.spec
 
-# Test results and code coverage
-[Tt]est[Rr]esults/
-*.codecoverage
+# Build results
+[Bb]in/
+[Oo]bj/
 
-#  NuGet restores external libaries automatically
+# NuGet Packages
+*.nupkg
 packages/
-!packages/repositories.config
-*.nuget.props
-*.nuget.targets
 
-# Prerequisites
-*.d
+# Rider / IDE folders
+.idea/
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
-
-# Linker output
-*.ilk
-*.map
-*.exp
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
-
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
-
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+# OS generated files
+.DS_Store
+Thumbs.db
