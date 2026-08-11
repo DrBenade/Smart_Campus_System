@@ -16,6 +16,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             MaxBandwidth = 10.0; // Gbps
         }
 
+
+
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
         {
             if (!IsOnline) return;

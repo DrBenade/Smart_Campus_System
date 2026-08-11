@@ -18,6 +18,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             MaxBandwidth = 100.0; // Gbps
         }
 
+
         // Standard Update: Only handles the server's INTERNAL traffic 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
         {

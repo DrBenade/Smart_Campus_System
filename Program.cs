@@ -10,29 +10,71 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
     {
         static void Main(string[] args)
         {
-            ServerRoom campusServerRoom = new ServerRoom("1001", "CampusMainServer");
-
-            
-            
-            ComputerLab labAlpha = new ComputerLab("2001", "LabAlpha", -5);
-
-            ComputerLab labBeta = new ComputerLab("2002", "LabBeta", 50);
-
-            ComputerLab labEcho = new ComputerLab("2003", "LabEcho", 20);
-
-            ComputerLab labRomeo = new ComputerLab("2004", "LabRomeo", 30);
-
-            ComputerLab labFoxtrot = new ComputerLab("2005", "LabFoxtrot", 40);
 
 
+            // Test code for the SmartCampusSystem
 
-            SmartLibrary campusSmartLibrary = new SmartLibrary("3001", "SmartLibrary");
+            //List<CampusFacility> campusFacilities = new List<CampusFacility>();
+
+            //ServerRoom campusServerRoom = new ServerRoom("1001", "CampusMainServer");
+
+            //ComputerLab labAlpha = new ComputerLab("2001", "LabAlpha", 40);
+            //ComputerLab labBeta = new ComputerLab("2002", "LabBeta", 50);
+            //ComputerLab labEcho = new ComputerLab("2003", "LabEcho", 20);
+            //ComputerLab labRomeo = new ComputerLab("2004", "LabRomeo", 30);
+            //ComputerLab labFoxtrot = new ComputerLab("2005", "LabFoxtrot", 40);
+
+            //SmartLibrary campusSmartLibrary = new SmartLibrary("3001", "SmartLibrary");
+
+            //ESportsArena eSportsArena = new ESportsArena("4001", "ESportsArenaZulu", 20);
+
+            //CampusStadium campusStadium = new CampusStadium("5001", "MainCampusStadium");
+
+            //campusFacilities.Add(campusServerRoom);
+            //campusFacilities.Add(labAlpha);
+            //campusFacilities.Add(labBeta);
+            //campusFacilities.Add(labEcho);
+            //campusFacilities.Add(labRomeo);
+            //campusFacilities.Add(labFoxtrot);
+            //campusFacilities.Add(campusSmartLibrary);
+            //campusFacilities.Add(eSportsArena);
+            //campusFacilities.Add(campusStadium);
+
+            //Random rand = new Random();
+
+            //foreach (CampusFacility facility in campusFacilities)
+            //{
+            //    facility.RestorePower();
+            //}
+
+            //for (int i = 0; i < 24; i++)
+            //{
+            //    Console.WriteLine($"Time: {i}, Day: 3");
+            //    double totalNetworkLoad = 0;
+
+            //    ServerRoom serverRoom = (ServerRoom)campusFacilities[0];
 
 
-            ESportsArena eSportsArena = new ESportsArena("4001", "ESportsArenaZulu", 20);
+            //    foreach (CampusFacility facility in campusFacilities)
+            //    {
 
-            CampusStadium campusStadium = new CampusStadium("5001", "MainCampusStadium");
+            //        facility.UpdateMetrics(i, 3, rand);
+            //        totalNetworkLoad += facility.NetworkLoad;
+            //        serverRoom.ProcessCampusTraffic(totalNetworkLoad, rand);
+            //        Console.WriteLine(facility.ToString());
+            //        Console.WriteLine("");
 
+            //    }
+
+            //    Console.WriteLine($"Total Network Load: {totalNetworkLoad}");
+            //    Console.WriteLine(serverRoom.ToString());
+            //}
+
+
+
+
+
+            Console.ReadKey();
         }
     }
 }

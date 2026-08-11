@@ -76,9 +76,13 @@
   <ItemGroup>
     <Compile Include="CampusFacility.cs" />
     <Compile Include="CampusStadium.cs" />
+    <Compile Include="FacilityInputValidation.cs" />
     <Compile Include="ComputerLab.cs" />
     <Compile Include="ESportsArena.cs" />
     <Compile Include="IMonitorable.cs" />
+    <Compile Include="InvalidIDException.cs" />
+    <Compile Include="InvalidMaxPCsException.cs" />
+    <Compile Include="InvalidNameException.cs" />
     <Compile Include="IPowerConsumer.cs" />
     <Compile Include="ITFacility.cs" />
     <Compile Include="Program.cs" />

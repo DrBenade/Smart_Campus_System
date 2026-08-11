@@ -68,65 +68,35 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             }
         }
 
-        public string ID
-        {
-            get => id;
-            set
-            {
-                string idInputValue = value.Trim();
 
-                if (idInputValue.Length == 0)
-                {
-                    throw new ArgumentException("ID can not be empty.");
-                }
-                else if (!(int.TryParse(idInputValue, out _)))
-                {
-                    throw new ArgumentException("ID must only contain numbers");
-                }
-                else if (!(idInputValue.Length == 4))
-                {
-                    throw new ArgumentException("ID must be 4 numbers long.");
-                }
-                else
-                {
-                    id = idInputValue;
-                }
-            }
-        }
-        public string Name
-        {
-            get => name;
-            set
-            {
-                string nameInputValue = value.Trim();
-
-                if (nameInputValue.Length == 0)
-                {
-                    throw new ArgumentException("Name can not be empty.");
-                }
-                else if (nameInputValue.Length > 20)
-                {
-                    throw new ArgumentException("Name can not be longer than 20 characters.");
-                }
-                else
-                    name = nameInputValue;
-            }
-        }
-        public bool IsOnline
-        {
-            get => isOnline;
-            set
-            {
-                isOnline = value;
-            }
-        }
+        public string ID { get => id; protected set => id = value; }
+        public string Name { get => name; protected set => name = value; }
+        public bool IsOnline { get => isOnline; protected set => isOnline = value; }
 
 
         // Base Constructor
         public CampusFacility(string _id, string _name)
         {
-            ID = _id;
-            Name = _name;
+            FacilityInputValidation validator = new FacilityInputValidation();
+            try
+            {
+                ID = validator.ValidateInputID(_id);
+                Name = validator.ValidateInputName(_name);
+
+            }
+            catch (InvalidIDException ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            catch (InvalidNameException ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Unexpected error: " + ex.Message);
+            }
+
         }
 
         public bool IsWeekday(int dayOfWeek)
@@ -134,6 +104,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             // Values that corrispond to days of the week: 0 = Sunday, 1 = Monday, 5 = Friday
             return (dayOfWeek >= 1 && dayOfWeek <= 5);
         }
+
 
 
         // All child classes must define their own smart randomization based on these parameters, as each facility has different usage patterns and power draw characteristics
@@ -146,10 +117,23 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             return IsOnline ? CurrentPowerDraw : 0;
         }
 
+        public virtual void RestorePower()
+        {
+            IsOnline = true;
+            CurrentPowerDraw = MinPowerDraw; // Start with baseline power draw
+        }
+
+
         public virtual void CutPower()
         {
             IsOnline = false;
             CurrentPowerDraw = 0;
+        }
+
+        public override string ToString()
+        {
+            string output = $"Facility ID: {ID}, Name: {Name}, Online: {IsOnline}, Current Power Draw: {CurrentPowerDraw} kW, Network Load: {NetworkLoad} Mbps";
+            return output;
         }
     }
 }

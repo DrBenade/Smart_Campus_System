@@ -9,38 +9,33 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
     public class ESportsArena : ITFacility
     {
         public int ActivePCs { get; private set; }
+
         private int maxPCs;
 
-        public int MaxPCs
-        {
-            get { return maxPCs; }
+        public int MaxPCs { get => maxPCs; set => maxPCs = value; }
 
-            // Implemented validation for the max PC integer value 
-            set
-            {
-                if (value > 20)
-                {
-                    throw new ArgumentException("Maximum PCs per ESports Arena is 20.");
 
-                }
-                else if (value <= 0)
-                {
-                    throw new ArgumentException("Amount of PCs must be greater than 0.");
-                }
-                else
-                {
-                    maxPCs = value;
-                }
-
-            }
-        }
 
         public ESportsArena(string _id, string _name, int _maxPcs) : base(_id, _name)
         {
-            this.MaxPCs = _maxPcs;
-            MaxPowerDraw = 45.0; // kW
-            MinPowerDraw = 10.0;  // Baseline idle power
-            MaxBandwidth = 2.0; // Gbps
+            FacilityInputValidation validator = new FacilityInputValidation();
+            try
+            {
+                MaxPCs = validator.ValidateInputMaxPCs(_maxPcs.ToString(), "ESportsArena");
+                MaxPowerDraw = 45.0; // kW
+                MinPowerDraw = 10.0;  // Baseline idle power
+                MaxBandwidth = 2.0; // Gbps
+
+            }
+            catch (InvalidMaxPCsException ex)
+            {
+                Console.WriteLine("ERROR: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Unexpected error: " + ex.Message);
+            }
+
         }
 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
