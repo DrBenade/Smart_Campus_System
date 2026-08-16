@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading;
+using System;
+using System.Collections.Generic;
+using System.Threading;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
@@ -8,12 +11,16 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
     {
         private SimulationEngine engine;
         private List<CampusFacility> activeFacilities;
+        private CampusStateManager stateManager;
 
-        // Dependency Injection updated to take the raw list
-        public UIManager(SimulationEngine engine, List<CampusFacility> activeFacilities)
+        private FacilityInputValidation validator = new FacilityInputValidation();
+        private UIInputHandler inputHandler = new UIInputHandler();
+
+        public UIManager(SimulationEngine engine, List<CampusFacility> activeFacilities, CampusStateManager stateManager)
         {
             this.engine = engine;
             this.activeFacilities = activeFacilities;
+            this.stateManager = stateManager;
         }
 
         public void RunMainMenu()
@@ -26,99 +33,125 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 if (engine.IsOnHold) continue;
 
                 Console.Clear();
-                Console.WriteLine("=== SMART CAMPUS INFRASTRUCTURE HUB ===");
-                Console.WriteLine("1. View Live Dashboard (Monitor Mode)");
-                Console.WriteLine("2. Add New Computer Lab (CRUD)");
-                Console.WriteLine("3. Trigger Manual Esports Event (Data Spike Test)");
-                Console.WriteLine("4. Save and Exit");
-                Console.Write("Select an option: ");
+                Console.WriteLine("========================================");
+                Console.WriteLine("       SMART CAMPUS OPERATIONS");
+                Console.WriteLine("========================================");
+                Console.WriteLine($"[Simulation Speed: {engine.MillisecondsPerHour}ms / hour]");
+                Console.WriteLine("1. View Live Dashboard (Read)");
+                Console.WriteLine("2. Change Simulation Time Speed (Update)");
+                Console.WriteLine("3. Add New Facility (Create)");
+                Console.WriteLine("4. Remove a Facility (Delete)");
+                Console.WriteLine("5. Save System State");
+                Console.WriteLine("6. Load System State");
+                Console.WriteLine("7. Reset to Dummy Data");
+                Console.WriteLine("8. Exit");
+                Console.Write("\nSelect an option: ");
 
                 string choice = Console.ReadLine();
 
-                switch (choice)
+                try
                 {
-                    case "1":
-                        MonitorLiveSystem();
-                        break;
+                    switch (choice)
+                    {
+                        case "1":
+                            MonitorLiveSystem();
+                            break;
 
-                    case "2":
-                        try
-                        {
-                            Console.WriteLine("\n--- ADD NEW FACILITY ---");
-                            Console.Write("Enter new Facility ID (4 digits): ");
-                            string id = Console.ReadLine();
+                        case "2":
+                            Console.Write("\nEnter new speed in milliseconds (e.g., 2000 for 2 seconds): ");
+                            string speedInput = Console.ReadLine();
+                            int newSpeed = validator.ValidateTimeSpeed(speedInput);
+                            engine.MillisecondsPerHour = newSpeed;
+                            Console.WriteLine($"\nSpeed updated to {newSpeed}ms per simulation hour.");
+                            break;
 
-                            Console.Write("Enter new Facility Name: ");
-                            string name = Console.ReadLine();
+                        case "3":
+                            AddFacilityFlow();
+                            break;
 
-                            Console.Write("Enter Maximum PCs for this Lab: ");
-                            int maxPcs = int.Parse(Console.ReadLine());
+                        case "4":
+                            Console.Write("\nEnter the 4-digit ID of the facility to remove: ");
+                            string idToRemove = validator.ValidateInputID(Console.ReadLine());
 
-                            // We now lock directly on the shared active list
                             lock (activeFacilities)
                             {
-                                double currentTotalPower = 0;
-                                foreach (var fac in activeFacilities)
+                                var facility = activeFacilities.Find(f => f.ID == idToRemove);
+                                if (facility != null)
                                 {
-                                    currentTotalPower += fac.GetCurrentPowerDraw();
+                                    activeFacilities.Remove(facility);
+                                    Console.WriteLine($"\n{facility.Name} has been permanently removed from the grid.");
                                 }
-
-                                if (currentTotalPower + 35.0 > 500.0)
+                                else
                                 {
-                                    throw new GridCapacityExceededException(name);
+                                    Console.WriteLine("\nFacility ID not found.");
                                 }
-
-                                activeFacilities.Add(new ComputerLab(id, name, maxPcs));
                             }
+                            break;
 
-                            Console.WriteLine($"\nSuccessfully added {name}. Press any key...");
-                            Console.ReadKey();
-                        }
-                        catch (GridCapacityExceededException ex)
-                        {
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("\n" + ex.Message);
-                            Console.ResetColor();
-                            Console.WriteLine("Press any key to return to menu...");
-                            Console.ReadKey();
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("\nERROR: " + ex.Message);
-                            Console.ResetColor();
-                            Console.WriteLine("Press any key to return...");
-                            Console.ReadKey();
-                        }
-                        break;
+                        case "5":
+                            lock (activeFacilities)
+                            {
+                                stateManager.Save(activeFacilities, engine.TimeOfDay, engine.DayOfWeek, "campus_state.json");
+                            }
+                            Console.WriteLine("\nSystem state safely saved to campus_state.json");
+                            break;
 
-                    case "3":
-                        lock (activeFacilities)
-                        {
-                            activeFacilities.Add(new ESportsArena("9999", "Surprise Tournament Arena", 50));
-                        }
-                        Console.WriteLine("\nSurprise Tournament Initiated! Grid load spiking...");
-                        Thread.Sleep(2000);
-                        break;
+                        case "6":
+                            lock (activeFacilities)
+                            {
+                                CampusSystemState savedState = stateManager.Load("campus_state.json");
+                                activeFacilities.Clear();
+                                activeFacilities.AddRange(stateManager.RestoreFacilities(savedState));
+                                Console.WriteLine($"\nSystem state loaded. Time restored to {savedState.SimulationHour}:00");
+                            }
+                            break;
 
-                    case "4":
-                        isRunning = false;
-                        break;
+                        case "7":
+                            lock (activeFacilities)
+                            {
+                                activeFacilities.Clear();
+                                activeFacilities.AddRange(CampusDataSeeder.GenerateDefaultCampus());
+                                Console.WriteLine("\nSystem reset to default dummy data.");
+                            }
+                            break;
+
+                        case "8":
+                            isRunning = false;
+                            engine.Stop();
+                            break;
+
+                        default:
+                            Console.WriteLine("\nInvalid option. Please enter a number from 1 to 8.");
+                            break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine($"\n[ERROR]: {ex.Message}");
+                    Console.ResetColor();
+                }
+
+                if (isRunning)
+                {
+                    Console.WriteLine("\nPress ENTER to continue...");
+                    Console.ReadLine();
                 }
             }
         }
 
         private void MonitorLiveSystem()
         {
-            Console.Clear();
-            Console.WriteLine("--- LIVE SYSTEM DASHBOARD ---");
-            Console.WriteLine("Press ANY KEY to return to the main menu...\n");
 
-            while (!Console.KeyAvailable)
+            while (!Console.KeyAvailable && !engine.IsOnHold)
             {
+                Console.Clear();
+                Console.WriteLine("--- LIVE SYSTEM DASHBOARD ---");
+                Console.WriteLine("Press ANY KEY to return to the main menu...\n");
+
                 Console.SetCursorPosition(0, 3);
 
-                Console.WriteLine($"Simulation Time: {engine.TimeOfDay}:00 | Day of Week: {engine.DayOfWeek}      \n");
+                Console.WriteLine($"Simulation Time: {engine.TimeOfDay}:00 | Day of Week: {engine.ReturnDayName(engine.DayOfWeek)} ({engine.DayOfWeek})      \n");
 
                 lock (activeFacilities)
                 {
@@ -129,9 +162,13 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                         Console.WriteLine("--------------------------------------------------");
                     }
                 }
-                Thread.Sleep(1000);
+                Thread.Sleep(engine.MillisecondsPerHour);
             }
-            Console.ReadKey(true);
+
+            if (Console.KeyAvailable)
+            {
+                Console.ReadKey(true);
+            }
         }
 
         public void HandleGridOverload(string message)
@@ -143,7 +180,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             Console.WriteLine("========================================");
             Console.ResetColor();
 
-            Console.WriteLine("\nEmergency Protocol Required. Grid > 500kW.");
+            Console.WriteLine("\nEmergency Protocol Required. Grid > 1000kW.");
             Console.WriteLine("1. Execute Automated Priority Load Shedding");
             Console.WriteLine("2. Wait it out (Risk Total Blackout)");
             Console.Write("Select action: ");
@@ -185,6 +222,44 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             Console.WriteLine($"\nWARNING: {facilityName} is overheating at {temp:F1}°C! Auto-throttling network.");
             Console.ResetColor();
             Thread.Sleep(1500);
+        }
+
+        private void AddFacilityFlow()
+        {
+            Console.WriteLine("\n--- ADD NEW FACILITY ---");
+            Console.WriteLine("1. Computer Lab");
+            Console.WriteLine("2. Esports Arena");
+            Console.WriteLine("3. Smart Library");
+
+            int typeChoice = inputHandler.PromptForFacilityType();
+            string id = inputHandler.PromptForValidAndUniqueID(activeFacilities);
+            string name = inputHandler.PromptForValidName();
+
+            CampusFacility newFacility = null;
+
+            if (typeChoice == 1)
+            {
+                int maxPcs = inputHandler.PromptForValidMaxPCs("ComputerLab");
+                newFacility = new ComputerLab(id, name, maxPcs);
+            }
+            else if (typeChoice == 2)
+            {
+                int maxPcs = inputHandler.PromptForValidMaxPCs("ESportsArena");
+                newFacility = new ESportsArena(id, name, maxPcs);
+            }
+            else if (typeChoice == 3)
+            {
+                newFacility = new SmartLibrary(id, name);
+            }
+
+            lock (activeFacilities)
+            {
+                activeFacilities.Add(newFacility);
+            }
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine($"\nSuccessfully added {name} to the active grid.");
+            Console.ResetColor();
         }
     }
 }

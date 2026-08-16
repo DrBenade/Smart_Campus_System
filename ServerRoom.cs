@@ -5,15 +5,12 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
 
     public class ServerRoom : ITFacility
     {
-
-
         public ServerRoom(string _id, string _name) : base(_id, _name)
         {
             MaxPowerDraw = 150.0; // kW
             MinPowerDraw = 50.0;  // Baseline idle power
-            MaxBandwidth = 100.0; // Gbps
+            MaxBandwidth = 100.0; // Gbps (Physical hardware limit)
         }
-
 
         // Standard Update: Only handles the server's INTERNAL traffic 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
@@ -24,34 +21,52 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 return;
             }
 
+            // Convert physical Gbps limit into Mbps for standard math across the campus
+            double maxMbps = MaxBandwidth * 1000;
+
             double internalMultiplier = 0.1; // Baseline OS and idle server chatter
 
             // Nightly backups strictly between 1 AM and 4 AM
             if (timeOfDay >= 1 && timeOfDay <= 4) internalMultiplier = 0.95;
 
-            double variance = rand.NextDouble() * 10 - 5;
+            // Variance to match Mbps scale (fluctuating by +/- 500 Mbps)
+            double variance = rand.NextDouble() * 1000 - 500;
 
-            // Internal network load is calculated as a percentage of the maximum bandwidth, with some random variance to simulate fluctuating server activity.
+            // Internal network load calculated in Mbps
+            NetworkLoad = Math.Max(0, Math.Min(maxMbps, (maxMbps * internalMultiplier) + variance));
 
-            NetworkLoad = Math.Max(0, Math.Min(MaxBandwidth, (MaxBandwidth * internalMultiplier) + variance));
+            // Convert load back to Gbps solely for the power multiplier so it scales reasonably
+            double loadInGbps = NetworkLoad / 1000;
+            CurrentPowerDraw = MinPowerDraw + (loadInGbps * 0.8);
 
-            CurrentPowerDraw = MinPowerDraw + (NetworkLoad * 0.8);
-
+            // Cap the power draw to physical limits
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw);
 
             Temperature = 18 + (CurrentPowerDraw * 0.1) + rand.Next(-2, 3);
         }
 
-        // Server room processing campus traffic: This method is called after all other facilities have updated their metrics, and it takes the total campus network load as input.
+        // Server room processing campus traffic
         public void ProcessCampusTraffic(double totalCampusNetworkLoad, Random rand)
         {
             if (!IsOnline) return;
 
-            // Add the rest of the university's traffic to this server
+            double maxMbps = MaxBandwidth * 1000;
+
+            // Both values are safely in Mbps
             NetworkLoad += totalCampusNetworkLoad;
 
-            // Recalculate power and heat based on the massive combined load
-            CurrentPowerDraw = 50 + (NetworkLoad * 0.8);
+            // Cap the network load so the server doesn't exceed its physical hardware limit
+            NetworkLoad = Math.Min(NetworkLoad, maxMbps);
+
+            // Convert back to Gbps for power calculation
+            double totalLoadInGbps = NetworkLoad / 1000;
+
+            CurrentPowerDraw = MinPowerDraw + (totalLoadInGbps * 0.8);
+
+            // Cap the newly calculated power draw! 
+            CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw);
+
+            // Calculate final heat based on capped, safe numbers
             Temperature = 18 + (CurrentPowerDraw * 0.1) + rand.Next(-2, 3);
         }
     }

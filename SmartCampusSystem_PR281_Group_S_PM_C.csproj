@@ -74,10 +74,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CampusDataSeeder.cs" />
     <Compile Include="CampusFacility.cs" />
     <Compile Include="CampusStateManager.cs" />
     <Compile Include="CampusSystemState.cs" />
+    <Compile Include="DuplicateIDException.cs" />
     <Compile Include="FacilityState.cs" />
+    <Compile Include="InvalidFacilityTypeException.cs" />
+    <Compile Include="InvalidMenuSelectionException.cs" />
+    <Compile Include="InvalidTimeSpeedException.cs" />
     <Compile Include="ISystemStateStorage.cs" />
     <Compile Include="InvalidSaveFileException.cs" />
     <Compile Include="JsonSystemStateStorage.cs" />
@@ -97,7 +102,8 @@
     <Compile Include="RecreationalFacility.cs" />
     <Compile Include="ServerRoom.cs" />
     <Compile Include="SimulationEngine.cs" />
-    <Compile Include="SmartLibary.cs" />
+    <Compile Include="SmartLibrary.cs" />
+    <Compile Include="UIInputHandler.cs" />
     <Compile Include="UIManager.cs" />
   </ItemGroup>
   <ItemGroup>

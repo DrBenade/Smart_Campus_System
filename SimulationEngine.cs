@@ -32,7 +32,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         public event GridWarning OnGridOverload;
         public event ThermalWarning OnThermalCritical;
 
-        //add the constructorS
+        //add the constructors
         public SimulationEngine(List<CampusFacility> facilities, int startingTime)
         {
             RunningFacilities = facilities;
@@ -40,6 +40,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             DayOfWeek = 1;  //made it 1 cz we want the simulation to start on monday
 
         }
+
         //creating a method that will start the thread
         public void Start()
         {
@@ -76,7 +77,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 SimulationThread.Join();
             }
         }
-        //method that is gonna run in the backgroud RunEngine()
+
+        // Method that runs the simulation engine in a separate background thread
         private void RunEngine()
         {
             while (IsEngineRunning)
@@ -91,9 +93,14 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         }
         private void RunOneSimulationHour()
         {
+            bool triggerOverload = false;
+            double totalNetworkLoad = 0;
+            double totalPower = 0;
+
             lock (RunningFacilities) //lock means Only one thread at a time can access this section
             {
-                //updates eery facility
+                // 1. Update Metrics & Network
+                //updates every facility
                 foreach (CampusFacility facility in RunningFacilities)
                 {
                     facility.UpdateMetrics(
@@ -102,8 +109,10 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                         RandomGenerator
                     );
                 }
-                double totalNetworkLoad = 0;
-                //it calculate total campus network traffic
+                
+
+
+                //it calculates total campus network traffic
                 foreach (CampusFacility facility in RunningFacilities)
                 {
                     if (!(facility is ServerRoom))
@@ -112,6 +121,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                     }
                 }
                 //sends traffic to server room
+
+
                 foreach (CampusFacility facility in RunningFacilities)
                 {
                     if (facility is ServerRoom serverRoom)
@@ -122,21 +133,23 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                         );
                     }
                 }
-                //calculates the total power
-                double totalPower = 0;
+
+                // 2. Calculate total power draw and check for overload
+
 
                 foreach (CampusFacility facility in RunningFacilities)
                 {
                     totalPower += facility.GetCurrentPowerDraw();
                 }
 
-                if (totalPower > 500)
+                if (totalPower > 1000)
                 {
-                    OnGridOverload?.Invoke(
-                        $"GRID OVERLOAD! Total power consumption: {totalPower} kW"
-                    );
+                    triggerOverload = true;
+                    IsOnHold = true; // Signal the UI to stop rendering!
                 }
-                //checks the server room temperature
+
+                // 3. Check Thermal Warnings and trigger events if necessary
+
                 foreach (CampusFacility facility in RunningFacilities)
                 {
                     if (facility is ServerRoom serverRoom)
@@ -150,21 +163,40 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                         }
                     }
                 }
+            }// Lock is released here
+
+            // 4. Trigger the event outside the lock 
+            if (triggerOverload)
+            {
+                OnGridOverload?.Invoke($"GRID OVERLOAD! Total power consumption: {totalPower} kW");
             }
 
-            TimeOfDay++;
 
-            if (TimeOfDay >= 24)
+            if (!IsOnHold)
             {
-                TimeOfDay = 0;
-                DayOfWeek++;
+                TimeOfDay++;
 
-                if (DayOfWeek > 6)
+                if (TimeOfDay >= 24)
                 {
-                    DayOfWeek = 0;
+                    TimeOfDay = 0;
+                    DayOfWeek++;
+
+                    if (DayOfWeek > 6)
+                    {
+                        DayOfWeek = 0;
+                    }
                 }
             }
         }
+
+        // Method to convert the integer day of the week to its corresponding name
+        public string ReturnDayName(int dayOfWeek)
+        {
+            System.DayOfWeek day = (DayOfWeek)dayOfWeek;
+            return day.ToString();
+        }
+
+
 
     }
 }
