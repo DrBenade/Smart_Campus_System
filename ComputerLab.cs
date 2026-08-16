@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
@@ -17,10 +13,10 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
 
 
 
-        public ComputerLab(string _id, string _name, int _maxPcs) : base(_id, _name) 
+        public ComputerLab(string _id, string _name, int _maxPcs) : base(_id, _name)
         {
             // Will throw an error if validation fails
-            
+
             FacilityInputValidation validator = new FacilityInputValidation();
 
             try
@@ -41,12 +37,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
 
         }
 
-        // Use of polymorphism, overriding the abstract method 
-        // Restores the number of active PCs from a saved state.
-        public void RestoreUsage(int activePCs)
-        {
-            ActivePCs = Math.Max(0, Math.Min(MaxPCs, activePCs));
-        }
+
 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
         {
@@ -63,7 +54,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 else if (timeOfDay > 16 && timeOfDay <= 22) baseMultiplier = 0.3; // Late study after 16:00 pm and 22:00 pm
                 else baseMultiplier = 0.0; // Computer labs closed
 
-            } else { return; }
+            }
+            else { return; }
 
             // Calculate with random variance (-5 to +5)
             int variance = rand.Next(-5, 6);
@@ -78,6 +70,17 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             // Network load is calculated as 10 Mbps per active PC, but cannot exceed the maximum bandwidth of the lab
             NetworkLoad = Math.Min(MaxBandwidth * 1000, ActivePCs * 10.0);
         }
+
+        // Use of polymorphism, overriding the abstract method 
+        // Restores the number of active PCs from a saved state.
+        public void RestoreUsage(int activePCs)
+        {
+            ActivePCs = Math.Max(0, Math.Min(MaxPCs, activePCs));
+        }
+
+
+
+
     }
 }
 

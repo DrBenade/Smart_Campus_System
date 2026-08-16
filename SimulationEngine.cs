@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
@@ -19,8 +16,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         private Thread SimulationThread;
 
         // the PROPERTIES
-        public int TheCurrentTime { get; private set; }
-        public int TheDayOfTheWeek { get; private set; }
+        public int TimeOfDay { get; private set; }
+        public int DayOfWeek { get; private set; }
 
 
         //look for another way to declare these maybe 8000 can be inside set  and change the variablename
@@ -39,8 +36,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         public SimulationEngine(List<CampusFacility> facilities, int startingTime)
         {
             RunningFacilities = facilities;
-            TheCurrentTime = startingTime;
-            TheDayOfTheWeek = 1;  //made it 1 cz we want the simulation to start on monday
+            TimeOfDay = startingTime;
+            DayOfWeek = 1;  //made it 1 cz we want the simulation to start on monday
 
         }
         //creating a method that will start the thread
@@ -52,8 +49,11 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             IsEngineRunning = true;
             IsOnHold = false;
 
-            SimulationThread = new Thread(RunEngine);
-            SimulationThread.IsBackground = true;  //allows the thread to run in the background
+            SimulationThread = new Thread(RunEngine)
+            {
+                IsBackground = true  //allows the thread to run in the background
+            };
+
             SimulationThread.Start();   //allows the Simulation thread to start
         }
 
@@ -97,8 +97,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 foreach (CampusFacility facility in RunningFacilities)
                 {
                     facility.UpdateMetrics(
-                        TheCurrentTime,
-                        TheDayOfTheWeek,
+                        TimeOfDay,
+                        DayOfWeek,
                         RandomGenerator
                     );
                 }
@@ -152,16 +152,16 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 }
             }
 
-            TheCurrentTime++;
+            TimeOfDay++;
 
-            if (TheCurrentTime >= 24)
+            if (TimeOfDay >= 24)
             {
-                TheCurrentTime = 0;
-                TheDayOfTheWeek++;
+                TimeOfDay = 0;
+                DayOfWeek++;
 
-                if (TheDayOfTheWeek > 6)
+                if (DayOfWeek > 6)
                 {
-                    TheDayOfTheWeek = 0;
+                    DayOfWeek = 0;
                 }
             }
         }

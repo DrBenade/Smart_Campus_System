@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
@@ -12,7 +8,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         public int ActiveWiFiUsers { get; private set; }
         private readonly int maxUsers = 500;
 
-        public SmartLibrary(string _id, string _name) : base(_id, _name) 
+        public SmartLibrary(string _id, string _name) : base(_id, _name)
         {
             MaxPowerDraw = 45.0; // kW
             MinPowerDraw = 10.0;  // Baseline idle power
@@ -72,6 +68,9 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             // 5Mbps per active WiFi user, clamped to the library's max Gbps connection
             NetworkLoad = Math.Min(MaxBandwidth * 1000, ActiveWiFiUsers * 5.0);
         }
+
+
+
     }
 }
 

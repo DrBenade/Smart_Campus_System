@@ -1,15 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
 
     public class CampusStadium : RecreationalFacility
     {
-        public CampusStadium(string _id, string _name) : base(_id, _name) 
+        public CampusStadium(string _id, string _name) : base(_id, _name)
         {
             MaxPowerDraw = 300.0; // kW
             MinPowerDraw = 5.0;  // Baseline idle power

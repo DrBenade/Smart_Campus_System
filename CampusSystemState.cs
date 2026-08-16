@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
+
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
     // Represents everything we need to save about the running system.

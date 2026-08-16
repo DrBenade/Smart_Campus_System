@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
@@ -11,7 +7,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
     {
 
 
-        public ServerRoom(string _id, string _name) : base(_id, _name) 
+        public ServerRoom(string _id, string _name) : base(_id, _name)
         {
             MaxPowerDraw = 150.0; // kW
             MinPowerDraw = 50.0;  // Baseline idle power
@@ -42,7 +38,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             CurrentPowerDraw = MinPowerDraw + (NetworkLoad * 0.8);
 
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw);
-   
+
             Temperature = 18 + (CurrentPowerDraw * 0.1) + rand.Next(-2, 3);
         }
 

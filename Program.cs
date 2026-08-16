@@ -1,103 +1,99 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Threading;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
-    internal class Program
+
+    class Program
     {
+        private const string SaveFile = "campus_state.json";
+
         static void Main(string[] args)
         {
+            Console.WriteLine("Booting Smart Campus System...");
 
+            // 1. Initialize Developer B's State Management System
+            ISystemStateStorage storage = new JsonSystemStateStorage();
+            CampusStateManager stateManager = new CampusStateManager(storage);
 
-            // Test code for the SmartCampusSystem
+            List<CampusFacility> activeFacilities;
+            int startingHour = 7;
+            int startingDay = 1;
 
-            List<CampusFacility> campusFacilities = new List<CampusFacility>();
-
-            ServerRoom campusServerRoom = new ServerRoom("1001", "CampusMainServer");
-
-            ComputerLab labAlpha = new ComputerLab("2001", "LabAlpha", 40);
-            ComputerLab labBeta = new ComputerLab("2002", "LabBeta", 50);
-            ComputerLab labEcho = new ComputerLab("2003", "LabEcho", 20);
-            ComputerLab labRomeo = new ComputerLab("2004", "LabRomeo", 30);
-            ComputerLab labFoxtrot = new ComputerLab("2005", "LabFoxtrot", 40);
-
-            SmartLibrary campusSmartLibrary = new SmartLibrary("3001", "SmartLibrary");
-
-            ESportsArena eSportsArena = new ESportsArena("4001", "ESportsArenaZulu", 20);
-
-            CampusStadium campusStadium = new CampusStadium("5001", "MainCampusStadium");
-
-            campusFacilities.Add(campusServerRoom);
-            campusFacilities.Add(labAlpha);
-            campusFacilities.Add(labBeta);
-            campusFacilities.Add(labEcho);
-            campusFacilities.Add(labRomeo);
-            campusFacilities.Add(labFoxtrot);
-            campusFacilities.Add(campusSmartLibrary);
-            campusFacilities.Add(eSportsArena);
-            campusFacilities.Add(campusStadium);
-
-            //This makes sure your facilities start online before the simulation begins.
-            foreach (CampusFacility facility in campusFacilities)
+            // 2. Try to load saved state, fallback to default if missing or corrupt
+            try
             {
-                facility.RestorePower();
+                CampusSystemState savedState = stateManager.Load(SaveFile);
+                activeFacilities = stateManager.RestoreFacilities(savedState);
+                startingHour = savedState.SimulationHour;
+                startingDay = savedState.DayOfWeek;
+
+                Console.WriteLine($"System state loaded successfully. Last saved: {savedState.SavedAt}");
             }
-            SimulationEngine engine = new SimulationEngine(
-              campusFacilities,7
-    
-              ); // the engine starts at 7
-
-            engine.OnGridOverload += (warning) =>
+            catch (InvalidSaveFileException ex)
             {
-                Console.WriteLine(warning);
-            };
+                Console.WriteLine($"Save file not found or invalid ({ex.Message}). Generating default campus data...");
+                activeFacilities = CreateDefaultCampus();
+            }
 
-            engine.OnThermalCritical += (facilityName, temperature) =>
-            {
-                Console.WriteLine(
-                    $"THERMAL CRITICAL: {facilityName} temperature is {temperature} degrees"
-                );
-            };
-
-            //Random rand = new Random();
-
-            //foreach (CampusFacility facility in campusFacilities)
-            //{
-            //    facility.RestorePower();
-            //}
-
-            //for (int i = 0; i < 24; i++)
-            //{
-            //    Console.WriteLine($"Time: {i}, Day: 3");
-            //    double totalNetworkLoad = 0;
-
-            //    ServerRoom serverRoom = (ServerRoom)campusFacilities[0];
-
-
-            //    foreach (CampusFacility facility in campusFacilities)
-            //    {
-
-            //        facility.UpdateMetrics(i, 3, rand);
-            //        totalNetworkLoad += facility.NetworkLoad;
-            //        serverRoom.ProcessCampusTraffic(totalNetworkLoad, rand);
-            //        Console.WriteLine(facility.ToString());
-            //        Console.WriteLine("");
-
-            //    }
-
-            //    Console.WriteLine($"Total Network Load: {totalNetworkLoad}");
-            //    Console.WriteLine(serverRoom.ToString());
-            //}
-
+            // 3. Initialize Developer C's Multithreaded Engine
+            SimulationEngine engine = new SimulationEngine(activeFacilities, startingHour);
             engine.Start();
 
+            Thread.Sleep(50); // Brief pause to allow the thread to spin up
 
+            // 4. Initialize Developer D's UI Manager 
+            // (We pass the raw list now, since Developer B's manager doesn't hold the list in memory permanently)
+            UIManager uiManager = new UIManager(engine, activeFacilities);
 
-            Console.ReadKey();
+            engine.OnGridOverload += uiManager.HandleGridOverload;
+            engine.OnThermalCritical += uiManager.HandleThermalCritical;
+
+            // 5. Hand over control to the Front-End Loop
+            uiManager.RunMainMenu();
+
+            // --- PHASE 5: THE GRACEFUL SHUTDOWN ---
+            Console.WriteLine("\nInitiating graceful shutdown...");
+
+            // Stop Developer C's Thread
             engine.Stop();
+
+            // Save using Developer B's State Manager
+            try
+            {
+                stateManager.Save(activeFacilities, engine.TimeOfDay, engine.DayOfWeek, SaveFile);
+                Console.WriteLine($"State successfully saved to {SaveFile}. Goodbye!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Failed to save state during shutdown: {ex.Message}");
+            }
+
+            Environment.Exit(0);
+        }
+
+        // Retained from Developer B's original work to act as our fallback data!
+        private static List<CampusFacility> CreateDefaultCampus()
+        {
+            List<CampusFacility> facilities = new List<CampusFacility>
+            {
+                new ServerRoom("1001", "CampusServer"),
+                new ComputerLab("2001", "LabAlpha", 40),
+                new ComputerLab("2002", "LabBeta", 50),
+                new ComputerLab("2003", "LabEcho", 20),
+                new ComputerLab("2004", "LabRomeo", 30),
+                new ComputerLab("2005", "LabFoxtrot", 40),
+                new SmartLibrary("3001", "SmartLibrary"),
+                new ESportsArena("4001", "ESportsArena", 20),
+                new CampusStadium("5001", "CampusStadium")
+            };
+
+            foreach (var fac in facilities)
+            {
+                fac.RestorePower();
+            }
+            return facilities;
         }
     }
 }

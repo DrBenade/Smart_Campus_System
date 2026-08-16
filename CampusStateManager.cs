@@ -62,36 +62,29 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 MaxBandwidth = facility.MaxBandwidth
             };
 
-            ServerRoom serverRoom = facility as ServerRoom;
-            ComputerLab computerLab = facility as ComputerLab;
-            ESportsArena eSportsArena = facility as ESportsArena;
-            SmartLibrary smartLibrary = facility as SmartLibrary;
-            CampusStadium stadium = facility as CampusStadium;
-            ITFacility itFacility = facility as ITFacility;
-            RecreationalFacility recreationalFacility = facility as RecreationalFacility;
-
-            if (itFacility != null)
+            // FIXED: Using clean modern C# pattern matching (is) instead of old casts (as)
+            if (facility is ITFacility itFacility)
             {
                 saved.Temperature = itFacility.Temperature;
             }
 
-            if (computerLab != null)
+            if (facility is ComputerLab computerLab)
             {
                 saved.ActivePCs = computerLab.ActivePCs;
                 saved.MaxPCs = computerLab.MaxPCs;
             }
-            else if (eSportsArena != null)
+            else if (facility is ESportsArena eSportsArena)
             {
                 saved.ActivePCs = eSportsArena.ActivePCs;
                 saved.MaxPCs = eSportsArena.MaxPCs;
             }
 
-            if (smartLibrary != null)
+            if (facility is SmartLibrary smartLibrary)
             {
                 saved.ActiveWiFiUsers = smartLibrary.ActiveWiFiUsers;
             }
 
-            if (recreationalFacility != null)
+            if (facility is RecreationalFacility recreationalFacility)
             {
                 saved.EventActive = recreationalFacility.EventActive;
             }
@@ -147,32 +140,27 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         {
             facility.RestoreSavedState(saved.IsOnline, saved.CurrentPowerDraw, saved.NetworkLoad);
 
-            ITFacility itFacility = facility as ITFacility;
-            if (itFacility != null)
+            // FIXED: Cleaned up duplicate/broken type checking here as well
+            if (facility is ITFacility itFacility)
             {
                 itFacility.RestoreTemperature(saved.Temperature);
             }
 
-            ComputerLab computerLab = facility as ComputerLab;
-            if (computerLab != null)
+            if (facility is ComputerLab computerLab)
             {
                 computerLab.RestoreUsage(saved.ActivePCs);
             }
-
-            ESportsArena eSportsArena = facility as ESportsArena;
-            if (eSportsArena != null)
+            else if (facility is ESportsArena eSportsArena)
             {
                 eSportsArena.RestoreUsage(saved.ActivePCs);
             }
 
-            SmartLibrary smartLibrary = facility as SmartLibrary;
-            if (smartLibrary != null)
+            if (facility is SmartLibrary smartLibrary)
             {
                 smartLibrary.RestoreUsage(saved.ActiveWiFiUsers);
             }
 
-            RecreationalFacility recreationalFacility = facility as RecreationalFacility;
-            if (recreationalFacility != null)
+            if (facility is RecreationalFacility recreationalFacility)
             {
                 recreationalFacility.RestoreEventState(saved.EventActive);
             }

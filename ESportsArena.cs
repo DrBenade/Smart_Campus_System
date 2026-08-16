@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
@@ -38,11 +34,6 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
 
         }
 
-        // Restores the number of active PCs from a saved state.
-        public void RestoreUsage(int activePCs)
-        {
-            ActivePCs = Math.Max(0, Math.Min(MaxPCs, activePCs));
-        }
 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
         {
@@ -53,7 +44,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             // Esports peaks in the evening
             if (timeOfDay >= 18 && timeOfDay <= 23)
             {
-                baseMultiplier = 0.9; 
+                baseMultiplier = 0.9;
             }
 
             int variance = rand.Next(-3, 4);
@@ -66,6 +57,15 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
 
             NetworkLoad = Math.Min(MaxBandwidth * 1000, ActivePCs * 50.0);
         }
+
+
+        // Restores the number of active PCs from a saved state.
+        public void RestoreUsage(int activePCs)
+        {
+            ActivePCs = Math.Max(0, Math.Min(MaxPCs, activePCs));
+        }
+
+
     }
 }
 

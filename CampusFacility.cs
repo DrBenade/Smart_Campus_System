@@ -115,13 +115,6 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             CurrentPowerDraw = MinPowerDraw; // Start with baseline power draw
         }
 
-        // Used when a saved system state is loaded.
-        public void RestoreSavedState(bool online, double powerDraw, double networkLoad)
-        {
-            IsOnline = online;
-            CurrentPowerDraw = powerDraw;
-            NetworkLoad = networkLoad;
-        }
 
 
         public virtual void CutPower()
@@ -135,5 +128,18 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             string output = $"Facility ID: {ID}, Name: {Name}, Online: {IsOnline}, Current Power Draw: {CurrentPowerDraw} kW, Network Load: {NetworkLoad} Mbps";
             return output;
         }
+
+        // Used when a saved system state is loaded.
+        public void RestoreSavedState(bool online, double powerDraw, double networkLoad)
+        {
+            IsOnline = online;
+            CurrentPowerDraw = powerDraw;
+            NetworkLoad = networkLoad;
+        }
+
+
+
+
+
     }
 }

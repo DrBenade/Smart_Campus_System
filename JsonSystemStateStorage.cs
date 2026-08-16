@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Text.Json;
-
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
     // Saves the campus state as a readable JSON file.
@@ -84,3 +83,4 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         }
     }
 }
+
