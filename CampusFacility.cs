@@ -1,20 +1,12 @@
-﻿using System;
+using System;
 
 
 // System.Text.Json.Serialization will be used for saving and reading data for the system 
-using System.Text.Json.Serialization;
 
 
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
-    // These attributes solve the expect Polymorphic JSON Deserialization bug identified in planning 
-    [JsonDerivedType(typeof(ServerRoom), typeDiscriminator: "ServerRoom")]
-    [JsonDerivedType(typeof(ComputerLab), typeDiscriminator: "ComputerLab")]
-    [JsonDerivedType(typeof(ESportsArena), typeDiscriminator: "EsportsArena")]
-    [JsonDerivedType(typeof(CampusStadium), typeDiscriminator: "CampusStadium")]
-    [JsonDerivedType(typeof(SmartLibrary), typeDiscriminator: "SmartLibrary")]
-
     public abstract class CampusFacility : IMonitorable, IPowerConsumer
     {
         // Encapsulation: Public properties with proper access modifiers
@@ -121,6 +113,14 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         {
             IsOnline = true;
             CurrentPowerDraw = MinPowerDraw; // Start with baseline power draw
+        }
+
+        // Used when a saved system state is loaded.
+        public void RestoreSavedState(bool online, double powerDraw, double networkLoad)
+        {
+            IsOnline = online;
+            CurrentPowerDraw = powerDraw;
+            NetworkLoad = networkLoad;
         }
 
 

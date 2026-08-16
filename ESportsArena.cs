@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -36,6 +36,12 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 Console.WriteLine("Unexpected error: " + ex.Message);
             }
 
+        }
+
+        // Restores the number of active PCs from a saved state.
+        public void RestoreUsage(int activePCs)
+        {
+            ActivePCs = Math.Max(0, Math.Min(MaxPCs, activePCs));
         }
 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)

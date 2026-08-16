@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,6 +17,12 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             MaxPowerDraw = 45.0; // kW
             MinPowerDraw = 10.0;  // Baseline idle power
             MaxBandwidth = 5.0; // Gbps
+        }
+
+        // Restores the number of connected Wi-Fi users from a saved state.
+        public void RestoreUsage(int activeUsers)
+        {
+            ActiveWiFiUsers = Math.Max(0, Math.Min(maxUsers, activeUsers));
         }
 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
