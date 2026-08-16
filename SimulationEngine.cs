@@ -8,38 +8,38 @@ using System.Threading.Tasks;
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
     public class SimulationEngine
-    { 
-        
+    {
+
         //list of the working campus facilities and generator random numbers for acitvity
         private List<CampusFacility> RunningFacilities;
-        private Random RandomGenerator = new Random();  
-        
+        private Random RandomGenerator = new Random();
+
 
         // adding the thread that runs the simulation egine
-        private Thread SimulationThread; 
+        private Thread SimulationThread;
 
         // the PROPERTIES
-        public int TheCurrentTime { get; private set; } 
-        public int TheDayOfTheWeek { get; private set; } 
-      
+        public int TheCurrentTime { get; private set; }
+        public int TheDayOfTheWeek { get; private set; }
+
 
         //look for another way to declare these maybe 8000 can be inside set  and change the variablename
-        public int MillisecondsPerHour { get; set; } = 8000;  
+        public int MillisecondsPerHour { get; set; } = 8000;
         public bool IsOnHold { get; set; } = false;  //is paused 
-        public bool IsEngineRunning { get; set; } = false; 
+        public bool IsEngineRunning { get; set; } = false;
 
-        
+
         public delegate void GridWarning(string warning);
         public delegate void ThermalWarning(string facilityName, double temperature);
 
-        public event GridWarning OnGridOverload;   
-        public event ThermalWarning OnThermalCritical;   
+        public event GridWarning OnGridOverload;
+        public event ThermalWarning OnThermalCritical;
 
         //add the constructorS
         public SimulationEngine(List<CampusFacility> facilities, int startingTime)
         {
-            RunningFacilities = facilities; 
-            TheCurrentTime = startingTime; 
+            RunningFacilities = facilities;
+            TheCurrentTime = startingTime;
             TheDayOfTheWeek = 1;  //made it 1 cz we want the simulation to start on monday
 
         }
@@ -56,7 +56,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             SimulationThread.IsBackground = true;  //allows the thread to run in the background
             SimulationThread.Start();   //allows the Simulation thread to start
         }
-        
+
         public void Pause()
         {
             IsOnHold = true;
@@ -81,7 +81,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         {
             while (IsEngineRunning)
             {
-                if (!IsOnHold)  
+                if (!IsOnHold)
                 {
                     RunOneSimulationHour();
                 }
@@ -89,7 +89,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 Thread.Sleep(MillisecondsPerHour);
             }
         }
-        private void RunOneSimulationHour() 
+        private void RunOneSimulationHour()
         {
             lock (RunningFacilities) //lock means Only one thread at a time can access this section
             {
@@ -129,11 +129,11 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                 {
                     totalPower += facility.GetCurrentPowerDraw();
                 }
-                
+
                 if (totalPower > 500)
                 {
                     OnGridOverload?.Invoke(
-                        $"GRID OVERLOAD! Total power consumption: {totalPower} kW"  
+                        $"GRID OVERLOAD! Total power consumption: {totalPower} kW"
                     );
                 }
                 //checks the server room temperature
@@ -151,7 +151,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                     }
                 }
             }
-            
+
             TheCurrentTime++;
 
             if (TheCurrentTime >= 24)

@@ -89,6 +89,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RecreationalFacility.cs" />
     <Compile Include="ServerRoom.cs" />
+    <Compile Include="SimulationEngine.cs" />
     <Compile Include="SmartLibary.cs" />
   </ItemGroup>
   <ItemGroup>
