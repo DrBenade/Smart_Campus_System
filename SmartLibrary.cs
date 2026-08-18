@@ -66,7 +66,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw);
 
             // 5Mbps per active WiFi user, clamped to the library's max Gbps connection
-            NetworkLoad = Math.Min(MaxBandwidth * 1000, ActiveWiFiUsers * 5.0);
+            NetworkLoad = Math.Min(MaxBandwidth * 1000, ActiveWiFiUsers * 5.0) * (1.0 - (NetworkThrottlePercentage / 100.0));
         }
 
 

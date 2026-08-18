@@ -25,6 +25,9 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         public bool IsOnHold { get; set; } = false;  //is paused 
         public bool IsEngineRunning { get; set; } = false;
 
+        public double ThermalWarningThreshold { get; set; } = 30.0;
+        public double GridWarningThreshold { get; set; } = 1000.0;
+
 
         public delegate void GridWarning(string warning);
         public delegate void ThermalWarning(string facilityName, double temperature);
@@ -94,84 +97,96 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         private void RunOneSimulationHour()
         {
             bool triggerOverload = false;
-            double totalNetworkLoad = 0;
+            bool triggerThermal = false;
+            double currentTemp = 0;
             double totalPower = 0;
+            double totalCampusNetworkLoad = 0;
+            ServerRoom coreServer = null;
 
-            lock (RunningFacilities) //lock means Only one thread at a time can access this section
+            lock (RunningFacilities) // Only one thread at a time can access this section
             {
-                // 1. Update Metrics & Network
-                //updates every facility
-                foreach (CampusFacility facility in RunningFacilities)
-                {
-                    facility.UpdateMetrics(
-                        TimeOfDay,
-                        DayOfWeek,
-                        RandomGenerator
-                    );
-                }
+                bool isServerOnline = false;
                 
 
-
-                //it calculates total campus network traffic
+                // 1. Find the server and check its status before we update anything else
                 foreach (CampusFacility facility in RunningFacilities)
                 {
-                    if (!(facility is ServerRoom))
+                    if (facility is ServerRoom sr)
                     {
-                        totalNetworkLoad += facility.NetworkLoad;
-                    }
-                }
-                //sends traffic to server room
-
-
-                foreach (CampusFacility facility in RunningFacilities)
-                {
-                    if (facility is ServerRoom serverRoom)
-                    {
-                        serverRoom.ProcessCampusTraffic(
-                            totalNetworkLoad,
-                            RandomGenerator
-                        );
+                        coreServer = sr;
+                        isServerOnline = sr.IsOnline;
+                        break; // We found the server, no need to keep looping
                     }
                 }
 
-                // 2. Calculate total power draw and check for overload
-
-
+                // 2. Update Metrics & Apply Blackouts
                 foreach (CampusFacility facility in RunningFacilities)
                 {
+                    // First, process the normal simulation update for this specific hour
+                    facility.UpdateMetrics(TimeOfDay, DayOfWeek, RandomGenerator);
+
+                    // THE CONSEQUENCE: If the server is offline, every other building loses network
+                    if (!isServerOnline && !(facility is ServerRoom))
+                    {
+                        facility.NetworkLoad = 0.0; // Blackout!
+                    }
+                    else if (!(facility is ServerRoom))
+                    {
+                        // If the server IS online, tally up the active network load of the campus
+                        totalCampusNetworkLoad += facility.NetworkLoad;
+                    }
+
+                    // Tally up total power draw for the grid overload check
                     totalPower += facility.GetCurrentPowerDraw();
                 }
 
-                if (totalPower > 1000)
+                if (coreServer != null && isServerOnline)
                 {
-                    triggerOverload = true;
-                    IsOnHold = true; // Signal the UI to stop rendering!
-                }
+                    // Set a safe "baseline" network load (e.g., 5000 Mbps). 
+                    // Anything above this generates heat. Anything below allows the AC to cool it.
+                    double safeLoadLimit = 5000.0;
 
-                // 3. Check Thermal Warnings and trigger events if necessary
+                    // Calculate how much heat is added or removed THIS hour
+                    double heatDelta = (totalCampusNetworkLoad - safeLoadLimit) / 1000.0;
 
-                foreach (CampusFacility facility in RunningFacilities)
-                {
-                    if (facility is ServerRoom serverRoom)
+                    // Add the change to the CURRENT temperature (Accumulation)
+                    coreServer.Temperature += heatDelta;
+
+                    // Environmental bounds: The AC keeps the room at a baseline of 20°C.
+                    if (coreServer.Temperature < 20.0)
                     {
-                        if (serverRoom.Temperature > 28)
-                        {
-                            OnThermalCritical?.Invoke(
-                                serverRoom.Name,
-                                serverRoom.Temperature
-                            );
-                        }
+                        coreServer.Temperature = 20.0;
+                    }
+
+                    if (coreServer.Temperature >= ThermalWarningThreshold)
+                    {
+                        triggerThermal = true;
+                        currentTemp = coreServer.Temperature;
+                        IsOnHold = true; // PAUSE THE SIMULATION
                     }
                 }
-            }// Lock is released here
 
-            // 4. Trigger the event outside the lock 
+                // 4. Check for catastrophic Grid Overload
+                if (totalPower > GridWarningThreshold)
+                {
+                    triggerOverload = true;
+                    IsOnHold = true; // Signal the engine to pause
+                }
+
+            } // Lock is released here
+
+            // 5. Trigger the event outside the lock to prevent thread deadlocks
             if (triggerOverload)
             {
                 OnGridOverload?.Invoke($"GRID OVERLOAD! Total power consumption: {totalPower} kW");
             }
 
+            if (triggerThermal)
+            {
+                OnThermalCritical?.Invoke(coreServer?.Name ?? "Campus Server", currentTemp);
+            }
 
+            // 6. Advance the clock if the simulation is not paused
             if (!IsOnHold)
             {
                 TimeOfDay++;
@@ -195,6 +210,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             System.DayOfWeek day = (DayOfWeek)dayOfWeek;
             return day.ToString();
         }
+
+
 
 
 

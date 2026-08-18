@@ -15,7 +15,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         private string name;
         private bool isOnline;
 
-        public double NetworkLoad { get; protected set; }
+        public double NetworkLoad { get; set; }
 
         public double CurrentPowerDraw { get; protected set; }
 
@@ -23,6 +23,8 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
         private double maxPowerDraw;
         private double minPowerDraw;
         private double maxBandwidth;
+
+        public double NetworkThrottlePercentage { get; set; } = 0.0;
 
         // Strict validation for power draw and bandwidth values to ensure they are non-negative and logically consistent
         public double MaxPowerDraw

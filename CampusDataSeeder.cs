@@ -26,7 +26,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             };
 
             // Ensure all seeded facilities start with power
-            foreach (var fac in facilities)
+            foreach (CampusFacility fac in facilities)
             {
                 fac.RestorePower();
             }

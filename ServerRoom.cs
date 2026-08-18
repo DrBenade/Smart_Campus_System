@@ -2,7 +2,6 @@
 
 namespace SmartCampusSystem_PR281_Group_S_PM_C
 {
-
     public class ServerRoom : ITFacility
     {
         public ServerRoom(string _id, string _name) : base(_id, _name)
@@ -10,9 +9,11 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             MaxPowerDraw = 150.0; // kW
             MinPowerDraw = 50.0;  // Baseline idle power
             MaxBandwidth = 100.0; // Gbps (Physical hardware limit)
+
+            Temperature = 20.0;
         }
 
-        // Standard Update: Only handles the server's INTERNAL traffic 
+        // Only handles the server's INTERNAL traffic 
         public override void UpdateMetrics(int timeOfDay, int dayOfWeek, Random rand)
         {
             if (!IsOnline)
@@ -42,7 +43,6 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             // Cap the power draw to physical limits
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw);
 
-            Temperature = 18 + (CurrentPowerDraw * 0.1) + rand.Next(-2, 3);
         }
 
         // Server room processing campus traffic
@@ -66,10 +66,6 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             // Cap the newly calculated power draw! 
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw);
 
-            // Calculate final heat based on capped, safe numbers
-            Temperature = 18 + (CurrentPowerDraw * 0.1) + rand.Next(-2, 3);
         }
     }
 }
-
-

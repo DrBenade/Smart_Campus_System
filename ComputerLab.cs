@@ -68,7 +68,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw); // Safety clamp
 
             // Network load is calculated as 10 Mbps per active PC, but cannot exceed the maximum bandwidth of the lab
-            NetworkLoad = Math.Min(MaxBandwidth * 1000, ActivePCs * 10.0);
+            NetworkLoad = Math.Min(MaxBandwidth * 1000, ActivePCs * 10.0) * (1.0 - (NetworkThrottlePercentage / 100.0)); 
         }
 
         // Use of polymorphism, overriding the abstract method 

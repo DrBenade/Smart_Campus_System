@@ -55,7 +55,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
             CurrentPowerDraw = (ActivePCs * 1.5) + MinPowerDraw;
             CurrentPowerDraw = Math.Min(CurrentPowerDraw, MaxPowerDraw); // Safety clamp
 
-            NetworkLoad = Math.Min(MaxBandwidth * 1000, ActivePCs * 50.0);
+            NetworkLoad = Math.Min(MaxBandwidth * 1000, ActivePCs * 50.0) * (1.0 - (NetworkThrottlePercentage / 100.0)); 
         }
 
 
