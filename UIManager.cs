@@ -115,7 +115,7 @@ namespace SmartCampusSystem_PR281_Group_S_PM_C
                                     Console.WriteLine("\n[!] ACCESS DENIED: The core Campus Server cannot be deleted. It is critical infrastructure.");
                                     Console.ResetColor();
                                     Thread.Sleep(2000);
-                                    return; // Kick them back to the menu
+                                    
                                 } 
                                 else if (facilityToRemove != null)
                                 {
